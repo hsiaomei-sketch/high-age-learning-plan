@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高齡自主學習團體｜計畫書練習</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#workspace">跳到填寫區</a>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true">▤</span><span>高齡自主學習團體<small>計畫書練習</small></span></div>
+  <div class="actions"><button class="quiet" id="preview" type="button">預覽 PDF</button><button class="primary" id="export" type="button">另存 PDF</button></div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidehead"><strong>附件目錄</strong><span id="progress-count"></span></div>
+    <progress id="progress" aria-label="已開始填寫的附件"></progress>
+    <nav id="menu" aria-label="附件目錄"></nav>
+    <a class="source-link" href="appendices.pdf" target="_blank" rel="noopener">查閱原始附件 PDF ↗</a>
+  </aside>
+  <main id="workspace">
+    <div class="hero">
+      <div class="hero-copy"><p class="edition">115 年度・課堂練習</p><h1>高齡自主學習<br class="hero-break">計畫書</h1><p>從了解學員需求開始，安排活動、編列經費，練習寫出一份可執行的計畫書。</p></div>
+      <div class="hero-art" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+    </div>
+    <div class="draft"><span id="save-state" role="status">草稿儲存在這個瀏覽器</span><span>請用虛構姓名、聯絡資料與帳號練習。</span></div>
+    <noscript>請啟用 JavaScript 以載入填寫欄位與 PDF 匯出功能。</noscript>
+    <div id="forms"></div>
+    <div class="pager"><button id="previous" type="button">← 上一份附件</button><button id="next" type="button">下一份附件 →</button></div>
+    <footer>教材依教育部《115 年教育部推動高齡自主學習團體實施計畫》附件改編。</footer>
+  </main>
+</div>
+<dialog id="export-dialog">
+  <form method="dialog" class="dialog-head"><h2 id="dialog-title">另存 PDF</h2><button type="submit" aria-label="關閉">×</button></form>
+  <label class="scope">匯出範圍<select id="scope"><option value="current">目前這份附件</option><option value="started">所有已填寫附件</option><option value="all">全部附件</option></select></label>
+  <p class="export-help">按下「開啟列印」後，在列印視窗選擇「另存為 PDF」。</p>
+  <div id="preview-content"></div>
+  <button type="button" class="primary" id="print">開啟列印</button>
+</dialog>
+<div id="print-content" aria-hidden="true"></div>
+</body>
+</html>
